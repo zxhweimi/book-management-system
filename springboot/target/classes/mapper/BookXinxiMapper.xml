@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.BookXinxiMapper">
+
+    <select id="selectAll" resultType="com.example.entity.BookXinxi">
+        select `book_xinxi`.*, `book_fenlei`.`book_leixing` as ssfl from `book_xinxi`
+		left join `book_fenlei` on `book_xinxi`.`book_fenlei_id` = `book_fenlei`.id
+
+        <where>
+			<if test="bookMingcheng != null and bookMingcheng != ''">
+				and `book_xinxi`.`book_mingcheng` like concat ('%', #{bookMingcheng}, '%')
+			</if>
+			<if test="bookJiage != null and bookJiage != ''">
+				and `book_xinxi`.`book_jiage` like concat ('%', #{bookJiage}, '%')
+			</if>
+			<if test="isbnHao != null and isbnHao != ''">
+				and `book_xinxi`.`isbn_hao` like concat ('%', #{isbnHao}, '%')
+			</if>
+			<if test="bookZuozhe != null and bookZuozhe != ''">
+				and `book_xinxi`.`book_zuozhe` like concat ('%', #{bookZuozhe}, '%')
+			</if>
+			<if test="bookChubanshe != null and bookChubanshe != ''">
+				and `book_xinxi`.`book_chubanshe` like concat ('%', #{bookChubanshe}, '%')
+			</if>
+			<if test="bookShengyushuliang != null and bookShengyushuliang != ''">
+				and `book_xinxi`.`book_shengyushuliang` = #{bookShengyushuliang}
+			</if>
+			<if test="bookSuoshufenlei != null and bookSuoshufenlei != ''">
+				and `book_xinxi`.`book_suoshufenlei` like concat ('%', #{bookSuoshufenlei}, '%')
+			</if>
+			<if test="ssfl != null and ssfl != ''">
+				and `book_fenlei`.`book_leixing` like concat ('%', #{ssfl}, '%')
+			</if>
+
+        </where>
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.BookXinxi">
+        select * from book_xinxi where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from book_xinxi where  id = #{id}
+    </delete>
+
+</mapper>

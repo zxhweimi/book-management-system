@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.JieyueGuanliMapper">
+
+    <select id="selectAll" resultType="com.example.entity.JieyueGuanli">
+        select `jieyue_guanli`.*, `student`.`name` as studentJieyue from `jieyue_guanli`
+		left join `student` on `jieyue_guanli`.`student_id` = `student`.id
+
+        <where>
+			<if test="userJieyue != null and userJieyue != ''">
+				and `jieyue_guanli`.`user_jieyue` like concat ('%', #{userJieyue}, '%')
+			</if>
+			<if test="bookJieyue != null and bookJieyue != ''">
+				and `jieyue_guanli`.`book_jieyue` like concat ('%', #{bookJieyue}, '%')
+			</if>
+			<if test="timeJieyue != null and timeJieyue != ''">
+				and `jieyue_guanli`.`time_jieyue` like concat ('%', #{timeJieyue}, '%')
+			</if>
+			<if test="timeGuihuan != null and timeGuihuan != ''">
+				and `jieyue_guanli`.`time_guihuan` like concat ('%', #{timeGuihuan}, '%')
+			</if>
+			<if test="zhuangtaiJieyue != null and zhuangtaiJieyue != ''">
+				and `jieyue_guanli`.`zhuangtai_jieyue` like concat ('%', #{zhuangtaiJieyue}, '%')
+			</if>
+			<if test="studentJieyue != null and studentJieyue != ''">
+				and `student`.`name` like concat ('%', #{studentJieyue}, '%')
+			</if>
+			<if test="studentId != null">
+				and `jieyue_guanli`.`student_id` = #{studentId}
+			</if>
+
+        </where>
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.JieyueGuanli">
+        select * from jieyue_guanli where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from jieyue_guanli where  id = #{id}
+    </delete>
+
+</mapper>
